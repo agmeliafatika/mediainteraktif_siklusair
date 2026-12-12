@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Si Tetes: Siklus Air IPAS Kelas 4 (PBL Berdiferensiasi)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header & Global Controls -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="42" height="42">
+          <path d="M32 6 C32 6 12 28 12 42 C12 53 21 60 32 60 C43 60 52 53 52 42 C52 28 32 6 32 6 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"/>
+          <circle cx="25" cy="39" r="3" fill="#0f172a"/>
+          <circle cx="39" cy="39" r="3" fill="#0f172a"/>
+          <path d="M26 46 Q32 51 38 46" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="22" cy="28" rx="4" ry="7" fill="#bae6fd" opacity="0.7" transform="rotate(-20 22 28)"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Petualangan Si Tetes: Siklus Air</h1>
+        <p class="subtitle">IPAS Kelas 4 SD • Kurikulum Merdeka • Model PBL Berdiferensiasi</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="student-badge" id="studentBadgeDisplay" title="Profil & Bintang Belajar">
+        <span id="profileBadgeIcon">💧</span>
+        <span id="studentNameDisplay">Penjelajah Cilik</span>
+        <span class="star-pill">⭐ <strong id="totalStars">0</strong></span>
+      </div>
+      <button class="btn-icon" id="soundToggleBtn" aria-label="Nyalakan atau Matikan Suara" title="Suara & Narasi Aktif">
+        🔊 <span class="btn-label">Suara On</span>
+      </button>
+      <button class="btn-teacher" id="openTeacherModalBtn">
+        👩‍🏫 Guru &amp; Spreadsheet
+      </button>
+    </div>
+  </header>
+
+  <!-- Menu Utama: Beranda, Materi, Video, Games, Kuis -->
+  <nav class="main-menu" aria-label="Menu Utama Pembelajaran">
+    <button class="menu-tab active" data-menu="beranda">
+      <span class="menu-icon">🏠</span>
+      <span class="menu-text">
+        <strong>Beranda</strong>
+        <small>Orientasi Masalah</small>
+      </span>
+    </button>
+    <button class="menu-tab" data-menu="materi">
+      <span class="menu-icon">📚</span>
+      <span class="menu-text">
+        <strong>Materi</strong>
+        <small>5 Tahap &amp; Lab Simulasi</small>
+      </span>
+    </button>
+    <button class="menu-tab" data-menu="video">
+      <span class="menu-icon">🎬</span>
+      <span class="menu-text">
+        <strong>Video</strong>
+        <small>Animasi Siklus Air</small>
+      </span>
+    </button>
+    <button class="menu-tab" data-menu="games">
+      <span class="menu-icon">🎮</span>
+      <span class="menu-text">
+        <strong>Games</strong>
+        <small>Gerak &amp; Tebak</small>
+      </span>
+    </button>
+    <button class="menu-tab" data-menu="kuis">
+      <span class="menu-icon">📝</span>
+      <span class="menu-text">
+        <strong>Kuis</strong>
+        <small>Evaluasi &amp; Sertifikat</small>
+      </span>
+    </button>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="main-container">
+    <!-- ==================== MENU 1: BERANDA (SINTAKS 1 PBL) ==================== -->
+    <section class="stage-panel active" id="menu-beranda">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="pill-tag">Beranda • Sintaks PBL 1: Orientasi Masalah</span>
+          <h2>Mengapa Air di Bumi Tidak Pernah Habis, Tapi Desa Sebelah Kekeringan?</h2>
+          <p class="lead">
+            Halo teman-teman Kelas 4! Setiap hari kita minum, mandi, mencuci, dan menyiram tanaman.
+            Anehnya, air di Bumi sudah ada sejak jutaan tahun lalu dan tidak pernah habis!
+            Namun, mengapa di musim kemarau sumur bisa kering, dan saat hujan deras jalanan bisa banjir?
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" id="listenIntroBtn">🔊 Dengarkan Cerita Masalah</button>
+            <button class="btn-secondary" data-goto="materi">Mulai Belajar Materi ➜</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="mystery-scene">
+            <div class="scene-split">
+              <div class="scene-half lush">
+                <span class="scene-badge">Desa Asri</span>
+                <div class="scene-emoji">🌳💧☀️</div>
+                <p>Air tanah melimpah, sumur selalu penuh!</p>
+              </div>
+              <div class="scene-half dry">
+                <span class="scene-badge warn">Desa Kering &amp; Banjir</span>
+                <div class="scene-emoji">🏜️🛣️🌧️</div>
+                <p>Pohon ditebang &amp; jalan beraspal, air sulit meresap!</p>
+              </div>
+            </div>
+            <div class="question-bubble">
+              <strong>Misi Penyelidikan Kita:</strong>
+              <span>Pelajari materi, tonton video, mainkan <b>Game Gerak Siklus Air</b>, dan selesaikan kuisnya!</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pintasan Menu Cepat -->
+      <div class="quick-nav-grid">
+        <button class="quick-card" data-goto="materi">
+          <span class="q-emoji">📚</span>
+          <strong>Materi &amp; Lab</strong>
+          <small>5 Tahapan Siklus Air + Lab Simulasi Alam</small>
+        </button>
+        <button class="quick-card" data-goto="video">
+          <span class="q-emoji">🎬</span>
+          <strong>Video Pembelajaran</strong>
+          <small>Tonton Animasi Perjalanan Siklus Air</small>
+        </button>
+        <button class="quick-card" data-goto="games">
+          <span class="q-emoji">🎮</span>
+          <strong>Games Siklus Air</strong>
+          <small>Game Gerak Kelas &amp; Tantangan Tebak Cepat</small>
+        </button>
+        <button class="quick-card" data-goto="kuis">
+          <span class="q-emoji">📝</span>
+          <strong>Kuis &amp; Refleksi</strong>
+          <small>Kuis 3 Level + Sertifikat Duta Siklus Air</small>
+        </button>
+      </div>
+
+      <!-- Identitas Siswa & Pemetaan Awal -->
+      <div class="card setup-card">
+        <h3>👋 Kenalan Dulu Yuk, Sebelum Berpetualang!</h3>
+        <div class="setup-grid">
+          <div class="form-group">
+            <label for="studentNameInput">Nama Lengkap / Nama Kelompok:</label>
+            <input type="text" id="studentNameInput" placeholder="Contoh: Kelompok Awan Biru / Budi" maxlength="40" />
+          </div>
+          <div class="form-group">
+            <label>Pilih Pertanyaan Pemantik yang Paling Membuatmu Penasaran:</label>
+            <div class="curiosity-chips" id="curiosityChips">
+              <button type="button" class="chip active" data-q="Bagaimana air laut yang asin bisa menjadi hujan yang tawar?">🌊 Air laut jadi hujan tawar?</button>
+              <button type="button" class="chip" data-q="Apakah tumbuhan ikut mengeluarkan uap air ke langit?">🌿 Tumbuhan berkeringat?</button>
+              <button type="button" class="chip" data-q="Ke mana perginya air hujan setelah jatuh ke tanah?">🌱 Air hujan hilang ke mana?</button>
+            </div>
+          </div>
+        </div>
+        <div class="hypothesis-box">
+          <label for="initialHypothesis">Tulis Dugaan Awalmu (Hipotesis):</label>
+          <div class="hypothesis-row">
+            <input type="text" id="initialHypothesis" placeholder="Menurutku, air bisa berputar karena..." />
+            <button class="btn-primary" id="saveHypothesisBtn">💾 Simpan &amp; Buka Materi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENU 2: MATERI & LAB SIMULASI ==================== -->
+    <section class="stage-panel" id="menu-materi">
+      <div class="section-header">
+        <span class="pill-tag">Materi IPAS Kelas 4 • Siklus Air</span>
+        <h2>Materi Siklus Air &amp; Lab Simulasi</h2>
+        <p>Pelajari bagaimana air di Bumi terus berputar dan selidiki kondisi alam di Lab Simulasi!</p>
+      </div>
+
+      <!-- Sub-tabs Materi -->
+      <div class="subtab-bar" data-group="materi">
+        <button class="subtab-btn active" data-subtab="materi-jalur">📖 Penjelasan &amp; 5 Tahapan</button>
+        <button class="subtab-btn" data-subtab="materi-lab">🔬 Lab Simulasi Siklus Air</button>
+      </div>
+
+      <!-- SUBTAB 2A: PENJELASAN KONSEP & 5 TAHAPAN SIKLUS AIR -->
+      <div class="subtab-panel active" id="subtab-materi-jalur">
+        <div id="stagesOverviewView">
+          <div class="card adaptive-content-card" style="margin-bottom:20px;">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;">
+              <div style="flex:1;min-width:260px;">
+                <h3 style="color:#0369a1;margin-bottom:8px;">🔄 Apa Itu Siklus Air?</h3>
+                <p>
+                  <strong>Siklus air</strong> adalah perputaran air secara terus-menerus dari permukaan Bumi ke atmosfer (langit), lalu kembali lagi ke Bumi.
+                  Karena air selalu berputar melalui 5 tahapan utama, jumlah air di Bumi tidak pernah habis!
+                </p>
+              </div>
+              <button class="btn-primary" id="listenConceptBtn">🔊 Dengarkan Cerita Si Tetes</button>
+            </div>
+          </div>
+
+          <div class="section-subheader">
+            <h3>💧 5 Tahapan Siklus Air di Alam</h3>
+            <p>Klik salah satu kartu (1–5) di bawah untuk masuk dan mempelajari penjelasan konkret serta contoh nyatanya!</p>
+          </div>
+
+          <div class="stages-cards-grid" id="fiveStagesGrid"></div>
+
+          <div class="card" style="margin-top:20px;background:#f0fdf4;border-color:#86efac;">
+            <h3 style="color:#166534;margin-bottom:8px;">🔬 Percobaan Mini: Amati Siklus Air di Sekitarmu!</h3>
+            <ul style="padding-left:20px;display:grid;gap:6px;font-size:0.95rem;">
+              <li>☀️ <b>Mengamati Evaporasi:</b> Letakkan piring berisi sedikit air di bawah sinar matahari selama 1–2 jam, lalu amati berkurangnya air karena menguap.</li>
+              <li>🌿 <b>Mengamati Transpirasi:</b> Bungkus sehelai ranting berdaun dengan plastik bening; beberapa jam kemudian akan tampak titik-titik embun dari uap daun.</li>
+              <li>🌱 <b>Mengamati Infiltrasi:</b> Bandingkan kecepatan air meresap di tanah berumput dibandingkan di atas halaman semen atau aspal.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Tampilan Detail Konkret Saat Kartu 1-5 Diklik -->
+        <div id="stageDetailView" class="hidden"></div>
+      </div>
+
+      <!-- SUBTAB 2B: LAB SIMULASI INTERAKTIF -->
+      <div class="subtab-panel" id="subtab-materi-lab">
+        <div class="sim-layout">
+          <div class="sim-canvas-wrap card">
+            <div class="sim-toolbar">
+              <span class="sim-hint">💡 Klik tombol tahapan pada gambar atau atur kondisi alam di sebelah kanan!</span>
+              <button class="btn-small" id="simResetBtn">↺ Atur Ulang Alam</button>
+            </div>
+            <div class="svg-stage" id="waterCycleSvgContainer">
+              <svg id="waterCycleSvg" viewBox="0 0 800 480" width="100%" height="auto" role="img" aria-label="Diagram interaktif siklus air">
+                <defs>
+                  <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" />
+                    <stop offset="65%" stop-color="#bae6fd" />
+                    <stop offset="100%" stop-color="#e0f2fe" />
+                  </linearGradient>
+                  <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#0369a1" />
+                  </linearGradient>
+                  <linearGradient id="soilGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a16207" />
+                    <stop offset="50%" stop-color="#78350f" />
+                    <stop offset="100%" stop-color="#451a03" />
+                  </linearGradient>
+                </defs>
+
+                <rect id="svgSky" x="0" y="0" width="800" height="360" fill="url(#skyGrad)" />
+
+                <g id="svgSun" transform="translate(690, 75)" class="sim-clickable" data-stage-id="evaporasi">
+                  <circle cx="0" cy="0" r="42" fill="#facc15" />
+                  <circle cx="0" cy="0" r="52" fill="#fde047" opacity="0.35" class="sun-pulse" />
+                  <g stroke="#f59e0b" stroke-width="4" stroke-linecap="round">
+                    <line x1="0" y1="-60" x2="0" y2="-48" />
+                    <line x1="0" y1="48" x2="0" y2="60" />
+                    <line x1="-60" y1="0" x2="-48" y2="0" />
+                    <line x1="48" y1="0" x2="60" y2="0" />
+                    <line x1="-42" y1="-42" x2="-34" y2="-34" />
+                    <line x1="34" y1="34" x2="42" y2="42" />
+                    <line x1="42" y1="-42" x2="34" y2="-34" />
+                    <line x1="-34" y1="34" x2="-42" y2="42" />
+                  </g>
+                </g>
+
+                <polygon points="0,330 130,170 280,330" fill="#64748b" />
+                <polygon points="90,220 130,170 175,225 145,212 130,225 115,212" fill="#f8fafc" />
+                <polygon points="180,330 310,200 440,330" fill="#475569" />
+
+                <rect x="0" y="330" width="520" height="150" fill="url(#soilGrad)" />
+                <path id="svgGroundwater" d="M 0 425 Q 130 415 260 425 T 520 425 L 520 480 L 0 480 Z" fill="#0ea5e9" opacity="0.75" />
+                <text x="145" y="458" fill="#e0f2fe" font-size="14" font-weight="700">Cadangan Air Tanah</text>
+
+                <rect id="svgSurface" x="0" y="320" width="520" height="22" rx="4" fill="#22c55e" />
+
+                <path d="M 505 335 Q 650 320 800 335 L 800 480 L 505 480 Z" fill="url(#oceanGrad)" />
+                <path d="M 520 355 Q 570 347 620 355 T 720 355 T 790 355" fill="none" stroke="#bae6fd" stroke-width="3" opacity="0.6" />
+                <text x="615" y="410" fill="#e0f2fe" font-size="18" font-weight="700">Laut &amp; Sungai</text>
+
+                <g id="svgTrees">
+                  <g class="tree-item" transform="translate(275, 255)">
+                    <rect x="-7" y="30" width="14" height="38" fill="#78350f" />
+                    <circle cx="0" cy="18" r="28" fill="#16a34a" />
+                    <circle cx="-18" cy="28" r="18" fill="#15803d" />
+                    <circle cx="18" cy="28" r="18" fill="#22c55e" />
+                  </g>
+                  <g class="tree-item" transform="translate(360, 260)">
+                    <rect x="-7" y="25" width="14" height="38" fill="#78350f" />
+                    <circle cx="0" cy="14" r="26" fill="#22c55e" />
+                    <circle cx="-16" cy="24" r="17" fill="#16a34a" />
+                    <circle cx="16" cy="24" r="17" fill="#15803d" />
+                  </g>
+                  <g class="tree-item" transform="translate(440, 265)">
+                    <rect x="-6" y="22" width="12" height="35" fill="#78350f" />
+                    <circle cx="0" cy="12" r="22" fill="#16a34a" />
+                    <circle cx="-14" cy="20" r="15" fill="#22c55e" />
+                  </g>
+                </g>
+
+                <g id="svgClouds" transform="translate(240, 82)" class="sim-clickable" data-stage-id="kondensasi">
+                  <g id="cloudLeft" fill="#ffffff">
+                    <circle cx="0" cy="15" r="28" />
+                    <circle cx="32" cy="5" r="35" />
+                    <circle cx="70" cy="15" r="28" />
+                    <rect x="-5" y="15" width="80" height="28" rx="14" />
+                  </g>
+                  <g id="cloudRain" transform="translate(170, 8)" fill="#cbd5e1">
+                    <circle cx="0" cy="15" r="30" />
+                    <circle cx="38" cy="2" r="38" />
+                    <circle cx="78" cy="15" r="30" />
+                    <rect x="-5" y="15" width="88" height="30" rx="15" />
+                  </g>
+                </g>
+
+                <g id="svgParticles"></g>
+
+                <g class="hotspot-btn" data-stage-id="evaporasi" transform="translate(650, 275)">
+                  <rect x="-58" y="-18" width="116" height="36" rx="18" fill="#0284c7" stroke="#fff" stroke-width="2.5" />
+                  <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">1. Evaporasi ⬆️</text>
+                </g>
+                <g class="hotspot-btn" data-stage-id="transpirasi" transform="translate(360, 215)">
+                  <rect x="-62" y="-18" width="124" height="36" rx="18" fill="#16a34a" stroke="#fff" stroke-width="2.5" />
+                  <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2. Transpirasi 🌿</text>
+                </g>
+                <g class="hotspot-btn" data-stage-id="kondensasi" transform="translate(355, 50)">
+                  <rect x="-62" y="-18" width="124" height="36" rx="18" fill="#6366f1" stroke="#fff" stroke-width="2.5" />
+                  <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">3. Kondensasi ☁️</text>
+                </g>
+                <g class="hotspot-btn" data-stage-id="presipitasi" transform="translate(175, 165)">
+                  <rect x="-60" y="-18" width="120" height="36" rx="18" fill="#0ea5e9" stroke="#fff" stroke-width="2.5" />
+                  <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">4. Presipitasi 🌧️</text>
+                </g>
+                <g class="hotspot-btn" data-stage-id="infiltrasi" transform="translate(210, 355)">
+                  <rect x="-56" y="-18" width="112" height="36" rx="18" fill="#b45309" stroke="#fff" stroke-width="2.5" />
+                  <text x="0" y="5" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">5. Infiltrasi 🌱</text>
+                </g>
+              </svg>
+            </div>
+            <div class="sim-detail-banner" id="simDetailBanner">
+              <div class="sim-detail-icon">💧</div>
+              <div>
+                <h4 id="simDetailTitle">Klik salah satu tahapan pada gambar di atas!</h4>
+                <p id="simDetailText">Amati bagaimana air bergerak dari laut, tumbuhan, langit, hingga meresap kembali ke dalam tanah.</p>
+              </div>
+              <span class="movement-pill" id="simDetailMove">Proses: -</span>
+            </div>
+          </div>
+
+          <div class="sim-controls card">
+            <h3>🧪 Eksperimen Variabel Alam</h3>
+            <p class="small-note">Ubah kondisi di bawah ini dan catat apa yang terjadi pada siklus air!</p>
+
+            <div class="control-block">
+              <label for="sunSlider">☀️ Panas Matahari: <strong id="sunLabel">Sedang</strong></label>
+              <input type="range" id="sunSlider" min="1" max="3" value="2" step="1" />
+              <div class="range-ticks"><span>Redup</span><span>Sedang</span><span>Terik</span></div>
+            </div>
+
+            <div class="control-block">
+              <label for="treeSlider">🌳 Jumlah Pohon/Hutan: <strong id="treeLabel">Rindang</strong></label>
+              <input type="range" id="treeSlider" min="0" max="3" value="3" step="1" />
+              <div class="range-ticks"><span>Gundul</span><span>Sedikit</span><span>Sedang</span><span>Rindang</span></div>
+            </div>
+
+            <div class="control-block">
+              <label>🛣️ Kondisi Permukaan Tanah:</label>
+              <div class="toggle-group" id="surfaceToggle">
+                <button type="button" class="toggle-opt active" data-surface="soil">🌱 Tanah &amp; Rumput</button>
+                <button type="button" class="toggle-opt" data-surface="asphalt">🛣️ Beton &amp; Aspal</button>
+              </div>
+            </div>
+
+            <div class="sim-observation" id="simObservationBox">
+              <h4>📊 Hasil Pengamatan Alam:</h4>
+              <p id="simObservationText">Siklus air berjalan seimbang! Pohon membantu transpirasi dan tanah berumput menyerap air hujan dengan baik.</p>
+              <div class="meter-row">
+                <span>Cadangan Air Tanah</span>
+                <div class="meter-bar"><div class="meter-fill good" id="groundwaterMeter" style="width: 85%;"></div></div>
+              </div>
+              <div class="meter-row">
+                <span>Risiko Banjir / Limpasan</span>
+                <div class="meter-bar"><div class="meter-fill warn" id="floodMeter" style="width: 15%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn-secondary" data-goto="beranda">⬅ Kembali ke Beranda</button>
+        <button class="btn-primary" data-goto="video">Lanjut Tonton Video Pembelajaran ➜</button>
+      </div>
+    </section>
+
+    <!-- ==================== MENU 3: VIDEO PEMBELAJARAN (VIDEO PRIBADI) ==================== -->
+    <section class="stage-panel" id="menu-video">
+      <div class="section-header">
+        <span class="pill-tag">Video Pembelajaran • Siklus Air</span>
+        <h2>🎬 Video Pembelajaran Siklus Air</h2>
+        <p>Putar video pembelajaran Siklus Air dari laptop Anda langsung di layar ini (bisa berjalan lancar walaupun tanpa internet)!</p>
+      </div>
+
+      <div class="card video-embed-card">
+        <div class="personal-video-frame" id="personalVideoDropzone">
+          <video id="personalVideoPlayer" controls playsinline class="hidden"></video>
+
+          <div class="video-empty-state" id="videoEmptyState">
+            <div class="video-empty-icon">🎬📁</div>
+            <h3>Masukkan Video Pembelajaran Pribadi</h3>
+            <p>Pilih file video (<b>MP4, WebM, MOV, MKV</b>) dari laptop/komputer Anda, atau seret file video langsung ke kotak ini.</p>
+            <label class="btn-primary btn-lg file-upload-btn">
+              📂 Pilih Video dari Laptop
+              <input type="file" id="personalVideoInput" accept="video/*" hidden />
+            </label>
+            <p class="video-folder-tip">
+              💡 <strong>Cara otomatis:</strong> Jika Anda menyimpan file video bernama <code>siklus-air.mp4</code> ke dalam folder <code>c:\siklus air\video\</code>, video akan otomatis termuat setiap kali website dibuka!
+            </p>
+          </div>
+        </div>
+
+        <div class="video-embed-footer">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <label class="btn-secondary file-upload-btn" id="changeVideoLabel">
+              🔄 Ganti / Pilih Video Lain
+              <input type="file" id="personalVideoChangeInput" accept="video/*" hidden />
+            </label>
+            <span class="small-note" id="personalVideoFileName" style="margin:0;">Belum ada video dipilih</span>
+          </div>
+          <button class="btn-primary" id="markVideoWatchedBtn">⭐ Tandai Selesai Menonton (+2 Bintang)</button>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn-secondary" data-goto="materi">⬅ Kembali ke Materi</button>
+        <button class="btn-primary" data-goto="games">Lanjut ke Arena Games! ➜</button>
+      </div>
+    </section>
+
+    <!-- ==================== MENU 4: GAMES (SINTAKS 3 PBL: PERMAINAN GERAK & DIGITAL) ==================== -->
+    <section class="stage-panel" id="menu-games">
+      <div class="section-header">
+        <span class="pill-tag">Games • Sintaks PBL 3: Membimbing Penyelidikan Kinestetik &amp; Digital</span>
+        <h2>🎮 Arena Permainan Siklus Air!</h2>
+        <p>Nyalakan musik penyemangat, mainkan <b>Game Gerak Kelas</b> bersama teman, lalu seru-seruan di <b>Petualangan Lompat Si Tetes</b>!</p>
+      </div>
+
+      <!-- Bar Musik Penyemangat Games -->
+      <div class="music-bar card" id="gamesMusicBar">
+        <div class="music-info">
+          <span class="music-icon" id="musicNoteIcon">🎵</span>
+          <div>
+            <strong>Musik Penyemangat Kelas</strong>
+            <small>Bikin suasana main lebih seru &amp; otomatis mengecil saat suara aba-aba berbunyi!</small>
+          </div>
+        </div>
+        <div class="music-controls">
+          <select id="musicTrackSelect" aria-label="Pilih Irama Musik">
+            <option value="ceria">🎶 Lagu Ceria Petualangan</option>
+            <option value="semangat">⚡ Musik Cepat Semangat</option>
+          </select>
+          <button class="btn-accent" id="toggleMusicBtn">▶ Putar Musik!</button>
+          <label class="vol-wrap" title="Atur Volume Musik">
+            🔊 <input type="range" id="musicVolumeSlider" min="0.05" max="0.9" step="0.05" value="0.35" />
+          </label>
+          <label class="btn-small file-upload-btn" title="Putar lagu MP3 dari laptop guru">
+            📂 Lagu MP3
+            <input type="file" id="customMusicInput" accept="audio/*" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="subtab-bar" data-group="games">
+        <button class="subtab-btn active" data-subtab="game-kelas">🤸 1. Game Gerak Kelas (Berdiri)</button>
+        <button class="subtab-btn" data-subtab="game-runner">💧 2. Petualangan Lompat Si Tetes!</button>
+      </div>
+
+      <!-- SUBTAB 4A: GAME GERAK KELAS -->
+      <div class="subtab-panel active" id="subtab-game-kelas">
+        <div class="game-arena card">
+          <div class="game-header-bar">
+            <div>
+              <span class="pill-tag">Permainan Gerak Kelas • Siswa Berdiri Berkelompok (4–6 Anak)</span>
+              <h3>🤸 Game Gerak "Ikuti Perintah Si Tetes!"</h3>
+            </div>
+            <div class="game-mode-controls">
+              <label for="gameSpeedSelect">Kecepatan:</label>
+              <select id="gameSpeedSelect">
+                <option value="6000">🐢 Santai (6 detik)</option>
+                <option value="4000" selected>🐇 Seru (4 detik)</option>
+                <option value="2500">⚡ Tantangan Cepat (2.5 detik)</option>
+              </select>
+              <button class="btn-primary" id="startAutoCycleBtn">▶ Mulai Berurutan</button>
+              <button class="btn-accent" id="startRandomGameBtn">🎲 Mulai Mode Acak!</button>
+              <button class="btn-danger hidden" id="stopGameBtn">⏹ Berhenti</button>
+            </div>
+          </div>
+
+          <div class="game-rules-banner" style="background:#fef3c7;border:2px solid #fcd34d;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:0.9rem;color:#78350f;">
+            <strong>🧍 Cara Bermain (Khusus di Menu Games):</strong> Ajak seluruh siswa berdiri berkelompok saling bergandengan tangan longgar. Dengarkan aba-aba suara &amp; lihat animasi di layar untuk melakukan gerakan: <b>Evaporasi</b> (meloncat), <b>Transpirasi</b> (melepaskan gandengan tangan), <b>Kondensasi</b> (kembali bergandengan tangan), <b>Presipitasi</b> (loncat ke jongkok), <b>Infiltrasi</b> (gandengan buat lingkaran dan berputar).
+          </div>
+
+          <div class="arena-stage" id="arenaStageBox">
+            <div class="arena-status-row">
+              <span class="round-badge" id="arenaRoundBadge">Siap Bermain!</span>
+              <div class="timer-bar-wrap">
+                <div class="timer-bar-fill" id="arenaTimerBar"></div>
+              </div>
+            </div>
+
+            <div class="arena-center">
+              <div class="character-stage" id="characterAnimationStage"></div>
+              <div class="arena-instruction">
+                <span class="arena-stage-badge" id="arenaStageBadge">PILIH TAHAPAN ATAU TEKAN MULAI</span>
+                <h2 class="arena-title" id="arenaStageName">Ayo Bersiap Berdiri!</h2>
+                <div class="arena-action-callout" id="arenaMoveCommand">
+                  Gunakan tombol di bawah atau tekan <b>Mulai Mode Acak</b> untuk memandu gerakan siswa!
+                </div>
+                <p class="arena-science-note" id="arenaScienceNote">
+                  Setiap gerakan menggambarkan cara air berpindah di alam.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="manual-trigger-grid" id="manualTriggerGrid"></div>
+        </div>
+      </div>
+
+      <!-- SUBTAB 4B: PETUALANGAN LOMPAT SI TETES (GAME SERU ARCADE) -->
+      <div class="subtab-panel" id="subtab-game-runner">
+        <div class="arcade-card card">
+          <div class="arcade-top">
+            <div>
+              <span class="pill-tag">Game Seru • Jelajahi 5 Zona Siklus Air</span>
+              <h3>💧 Petualangan Lompat Si Tetes!</h3>
+              <p class="small-note" style="margin-bottom:0;">Tekan <b>Spasi / Panah Atas</b>, sentuh layar game, atau klik tombol <b>LOMPAT</b> (bisa lompat ganda 2x di udara!).</p>
+            </div>
+            <div class="arcade-stats">
+              <span class="stat-pill">❤️ Nyawa: <strong id="runnerLives">3</strong></span>
+              <span class="stat-pill">🌍 Zona: <strong id="runnerZone">1. Evaporasi</strong></span>
+              <span class="stat-pill">🏆 Skor: <strong id="runnerScore">0</strong></span>
+              <span class="stat-pill">🥇 Rekor: <strong id="runnerBest">0</strong></span>
+            </div>
+          </div>
+
+          <div class="runner-stage-wrap">
+            <canvas id="runnerCanvas" width="760" height="380" aria-label="Game Petualangan Lompat Si Tetes"></canvas>
+            <div class="runner-overlay" id="runnerOverlay">
+              <div class="runner-overlay-box">
+                <div style="font-size:2.8rem;margin-bottom:6px;">💧☀️☁️🌧️🌱</div>
+                <h4 id="runnerOverlayTitle">Ayo Bantu Si Tetes Berpetualang!</h4>
+                <p id="runnerOverlayDesc">Kumpulkan 💧🌿❄️ (+15 poin) &amp; ⭐ (+30 poin) sambil melompati rintangan 🗑️⚡🏭 di 5 zona Siklus Air!</p>
+                <button class="btn-primary btn-lg" id="startRunnerBtn">🚀 Mulai Bermain!</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="runner-controls">
+            <button class="btn-accent btn-lg" id="runnerJumpBtn" style="min-width:240px;">🦘 LOMPAT! (Spasi / Tap)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn-secondary" data-goto="video">⬅ Kembali ke Video</button>
+        <button class="btn-primary" data-goto="kuis">Lanjut ke Kuis &amp; Evaluasi ➜</button>
+      </div>
+    </section>
+
+    <!-- ==================== MENU 5: KUIS 1 PER 1, SERTIFIKAT & SPREADSHEET GURU ==================== -->
+    <section class="stage-panel" id="menu-kuis">
+      <div class="section-header">
+        <span class="pill-tag">Kuis &amp; Refleksi • 10 Soal Siklus Air</span>
+        <h2>📝 Kuis Pemahaman Siklus Air</h2>
+        <p>Kerjakan 10 soal satu per satu untuk mengumpulkan poin, mendapatkan sertifikat, dan mencatat hasilmu ke Spreadsheet Guru!</p>
+      </div>
+
+      <div class="eval-grid">
+        <div class="card quiz-card">
+          <!-- Layar 1: Identitas Sebelum Mulai Kuis -->
+          <div id="quizStartView" class="quiz-start-view">
+            <div class="quiz-intro-icon">📝💧🏅</div>
+            <h3>Siap Mengerjakan Kuis Siklus Air?</h3>
+            <p class="small-note">Soalnya tampil <b>1 per 1</b> sebanyak 10 nomor. Setelah selesai, poin dan sertifikatmu akan langsung muncul!</p>
+            <div class="quiz-identity-grid">
+              <div class="form-group">
+                <label for="quizStudentNameInput">Nama Lengkap Siswa:</label>
+                <input type="text" id="quizStudentNameInput" placeholder="Tulis nama lengkapmu..." maxlength="40" />
+              </div>
+              <div class="form-group">
+                <label for="quizStudentClassInput">Kelas / Kelompok:</label>
+                <input type="text" id="quizStudentClassInput" placeholder="Contoh: Kelas 4A" maxlength="24" />
+              </div>
+            </div>
+            <button class="btn-primary btn-lg" id="startQuizBtn">🚀 Mulai Kuis (Soal 1 dari 10)</button>
+          </div>
+
+          <!-- Layar 2: Tampil 1 Soal per 1 Soal -->
+          <div id="quizQuestionView" class="hidden">
+            <div class="quiz-score-hud">
+              <div class="quiz-score-pills">
+                <span class="q-stat">📝 Soal <strong id="quizStepNum">1</strong> / 10</span>
+                <span class="q-stat good">⭐ Poin: <strong id="quizLivePoints">0</strong></span>
+              </div>
+              <div class="quiz-progress-track">
+                <div class="quiz-progress-fill" id="quizProgressFill" style="width: 10%;"></div>
+              </div>
+            </div>
+
+            <div class="single-question-box">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
+                <h3 class="single-q-title" id="quizSingleQuestionText" style="margin-bottom:0;">Pertanyaan muncul di sini</h3>
+                <button type="button" class="btn-small" id="quizSpeakQuestionBtn" title="Bacakan Soal">🔊 Bacakan</button>
+              </div>
+              <div class="single-q-options" id="quizSingleOptions"></div>
+              <div class="quiz-explain hidden" id="quizSingleExplain"></div>
+              <div class="single-q-footer hidden" id="quizNextWrap">
+                <button class="btn-primary btn-lg" id="quizNextBtn">Soal Berikutnya ➜</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Layar 3: Selesai -> Poin, Sertifikat & Status Spreadsheet -->
+          <div id="quizResultView" class="hidden">
+            <div class="quiz-result-hero">
+              <div class="trophy-anim">🏆</div>
+              <h3 id="quizResultTitle">Selamat, Kuis Selesai!</h3>
+              <div class="result-points-row">
+                <div class="result-stat-box">
+                  <span>Total Poin</span>
+                  <strong id="quizFinalPoints">0</strong>
+                </div>
+                <div class="result-stat-box">
+                  <span>Jawaban Benar</span>
+                  <strong id="quizFinalCorrect">0 / 10</strong>
+                </div>
+                <div class="result-stat-box">
+                  <span>Predikat</span>
+                  <strong id="quizFinalBadge">-</strong>
+                </div>
+              </div>
+              <div class="sheet-sync-status" id="sheetSyncStatus">
+                📊 Jawaban (Soal 1–10) &amp; poinmu sudah masuk ke Spreadsheet Guru!
+              </div>
+            </div>
+
+            <!-- Sertifikat Penghargaan Otomatis -->
+            <div class="certificate-preview" id="certificateBox">
+              <div class="cert-border">
+                <span class="cert-ribbon">🏅 SERTIFIKAT PENGHARGAAN DUTA SIKLUS AIR</span>
+                <p style="font-size:0.88rem;color:#475569;">Diberikan kepada:</p>
+                <h4 id="certStudentName">Penjelajah Cilik</h4>
+                <p>Telah menyelesaikan <b>Kuis Siklus Air (IPAS Kelas 4 Kurikulum Merdeka)</b> dengan perolehan <strong id="certScoreText">0 Poin</strong>.</p>
+                <div class="cert-meta" id="certMetaInfo"></div>
+                <div class="cert-actions-row">
+                  <button class="btn-primary" id="downloadCertBtn">⬇️ Unduh Sertifikat (PNG)</button>
+                  <button class="btn-secondary" onclick="window.print()">🖨️ Cetak Sertifikat</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="text-align:center;margin-top:16px;">
+              <button class="btn-secondary" id="retakeQuizBtn">🔄 Kerjakan Kuis Lagi / Siswa Berikutnya</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reflection-card">
+          <h3>🪞 Refleksi Petualanganku Hari Ini</h3>
+          <p>Bagaimana perasaanmu setelah belajar dan bermain di Petualangan Siklus Air?</p>
+          <div class="mood-picker" id="moodPicker">
+            <button class="mood-btn" data-mood="Sangat Senang & Paham">🤩<span>Sangat Seru!</span></button>
+            <button class="mood-btn" data-mood="Senang & Cukup Paham">😊<span>Paham</span></button>
+            <button class="mood-btn" data-mood="Masih Ingin Berlatih">🤔<span>Mau Ulangi</span></button>
+          </div>
+          <div class="form-group">
+            <label for="reflectionText">Hal baru yang paling aku ingat hari ini:</label>
+            <textarea id="reflectionText" rows="3" placeholder="Aku jadi tahu kalau kondensasi itu..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="commitmentSelect">Janjiku untuk Menjaga Air Bumi:</label>
+            <select id="commitmentSelect">
+              <option value="Mematikan keran air setelah mencuci tangan">🚰 Selalu menutup keran setelah dipakai</option>
+              <option value="Menjaga dan menyiram tanaman di sekolah/rumah">🌱 Merawat pohon &amp; tanaman agar transpirasi terjaga</option>
+              <option value="Tidak membuang sampah ke selokan agar air bisa meresap">🗑️ Tidak buang sampah ke selokan/sungai</option>
+            </select>
+          </div>
+          <button class="btn-primary full-width" id="saveReflectionBtn">💾 Simpan Refleksi &amp; Janjiku</button>
+          <p class="save-toast hidden" id="reflectionSavedMsg">✅ Refleksi tersimpan dan tercantum di sertifikatmu!</p>
+        </div>
+      </div>
+
+      <div class="stage-footer-nav">
+        <button class="btn-secondary" data-goto="games">⬅ Kembali ke Games</button>
+        <button class="btn-primary" data-goto="beranda">🏠 Kembali ke Beranda</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Mascot Helper -->
+  <div class="mascot-helper" id="mascotHelper">
+    <div class="mascot-bubble hidden" id="mascotBubble">
+      <p id="mascotMessage">Hai! Klik aku kapan saja untuk tips seru tentang Siklus Air!</p>
+      <button class="btn-tiny" id="mascotCloseBtn">Tutup</button>
+    </div>
+    <button class="mascot-btn" id="mascotBtn" title="Tanya Si Tetes" aria-label="Buka tips Si Tetes">
+      💧
+    </button>
+  </div>
+
+  <!-- Modal Guru: Rekap Spreadsheet Jawaban Siswa & Panduan PBL -->
+  <div class="modal-overlay hidden" id="teacherModal" role="dialog" aria-modal="true" aria-labelledby="teacherModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-header">
+        <h2 id="teacherModalTitle">👩‍🏫 Ruang Guru: Spreadsheet Jawaban &amp; Panduan PBL</h2>
+        <button class="btn-icon-close" id="closeTeacherModalBtn" aria-label="Tutup Ruang Guru">✕</button>
+      </div>
+      <div class="teacher-modal-tabs">
+        <button class="t-tab-btn active" data-ttab="sheet">📊 Spreadsheet Jawaban Siswa</button>
+        <button class="t-tab-btn" data-ttab="guide">📖 Panduan PBL Berdiferensiasi</button>
+      </div>
+      <div class="modal-body">
+        <!-- Tab 1: Spreadsheet Rekap Jawaban -->
+        <div id="teacherTabSheet" class="t-tab-panel active">
+          <div class="sheet-toolbar">
+            <div>
+              <strong>Rekap Otomatis Jawaban Kuis Siswa (Soal 1–10)</strong>
+              <p class="small-note" style="margin-bottom:0;">Semua siswa yang selesai mengerjakan kuis otomatis tercatat di tabel spreadsheet ini.</p>
+            </div>
+            <div class="sheet-actions">
+              <button class="btn-primary" id="exportCsvBtn">📥 Unduh Excel / CSV</button>
+              <button class="btn-danger" id="clearSheetBtn">🗑️ Hapus Data</button>
+            </div>
+          </div>
+
+          <div class="sheet-scroll-wrap">
+            <table class="guide-table spreadsheet-table" id="teacherSpreadsheetTable">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Waktu</th>
+                  <th>Nama Siswa</th>
+                  <th>Kelas</th>
+                  <th>Poin</th>
+                  <th>Benar</th>
+                  <th>S1</th><th>S2</th><th>S3</th><th>S4</th><th>S5</th>
+                  <th>S6</th><th>S7</th><th>S8</th><th>S9</th><th>S10</th>
+                </tr>
+              </thead>
+              <tbody id="teacherSpreadsheetBody"></tbody>
+            </table>
+          </div>
+
+          <div class="gsheet-config-box">
+            <h4>☁️ Sambungkan Langsung ke Google Sheets (Opsional)</h4>
+            <p class="small-note">Jika ingin jawaban siswa dari banyak perangkat langsung masuk ke Google Sheets milik Anda, tempel URL Web App Google Apps Script di bawah ini:</p>
+            <div class="yt-input-row" style="margin-bottom:8px;">
+              <input type="text" id="gsheetWebhookInput" placeholder="https://script.google.com/macros/s/.../exec" />
+              <button class="btn-small" id="saveGsheetWebhookBtn">💾 Simpan URL</button>
+            </div>
+            <details>
+              <summary style="cursor:pointer;font-weight:800;color:#0369a1;font-size:0.86rem;">📋 Lihat Kode Google Apps Script (Salin ke Google Sheets → Ekstensi → Apps Script)</summary>
+              <pre class="apps-script-code" id="appsScriptSnippet">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Waktu","Nama Siswa","Kelas","Poin","Benar","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"]);
+  }
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([d.waktu, d.nama, d.kelas, d.poin, d.benar,
+    d.s1, d.s2, d.s3, d.s4, d.s5, d.s6, d.s7, d.s8, d.s9, d.s10]);
+  return ContentService.createTextOutput("OK");
+}</pre>
+            </details>
+          </div>
+        </div>
+
+        <!-- Tab 2: Panduan PBL -->
+        <div id="teacherTabGuide" class="t-tab-panel">
+          <div id="teacherGuideContent"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" onclick="window.print()">🖨️ Cetak</button>
+        <button class="btn-primary" id="closeTeacherModalBtn2">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-Up Feedback Benar / Salah Setiap Soal Kuis -->
+  <div class="modal-overlay hidden" id="quizFeedbackModal" role="dialog" aria-modal="true" aria-labelledby="quizPopupTitle">
+    <div class="quiz-popup-card" id="quizPopupCard">
+      <div class="quiz-popup-icon" id="quizPopupIcon">🎉</div>
+      <h2 id="quizPopupTitle">Jawaban Benar!</h2>
+      <p class="quiz-popup-sub" id="quizPopupAnswerInfo"></p>
+      <div class="quiz-popup-actions">
+        <button class="btn-primary btn-lg" id="quizPopupNextBtn">Soal Berikutnya ➜</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/video.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/pbl.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
