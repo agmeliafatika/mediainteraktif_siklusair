@@ -4,32 +4,46 @@ const SoundEngine = (() => {
   let soundEnabled = true;
   let audioCtx = null;
 
-  // State Musik Latar Games
+  // State Musik Latar (Default: Lagu Naik Becak)
   let musicPlaying = false;
   let musicTimer = null;
   let musicStep = 0;
-  let musicTrack = 'ceria'; // 'ceria' | 'semangat' | 'custom'
+  let musicTrack = 'becak'; // 'becak' | 'custom'
   let musicVolume = 0.35;
   let customAudioEl = null;
   let isDucking = false;
 
-  // Melodi ceria pentatonik & mayor untuk anak SD (frekuensi Hz, 0 = istirahat)
+  // Lagu Anak "Naik Becak" (Ibu Sud) dalam tangga nada C Mayor (null = tahan nada sebelumnya, 0 = jeda)
+  const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99, A5 = 880.0;
+  const C4 = 261.63, D4 = 293.66, F3 = 174.61, G3 = 196.0;
+
   const TRACKS = {
-    anak: {
-      tempoMs: 240,
-      // Melodi riang ala lagu anak-anak hujan & bermain (G-E-G-E-D-E-F-G-A-G-E-C...)
-      melody: [783.99, 659.25, 783.99, 659.25, 587.33, 659.25, 698.46, 0, 880.0, 783.99, 659.25, 523.25, 587.33, 659.25, 523.25, 0],
-      bass: [261.63, 0, 196.0, 0, 174.61, 0, 196.0, 0, 220.0, 0, 261.63, 0, 196.0, 0, 261.63, 0]
-    },
-    ceria: {
-      tempoMs: 220,
-      melody: [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 0, 587.33, 659.25, 698.46, 587.33, 523.25, 392.0, 523.25, 0],
-      bass: [261.63, 0, 196.0, 0, 220.0, 0, 196.0, 0, 174.61, 0, 196.0, 0, 261.63, 196.0, 261.63, 0]
-    },
-    semangat: {
-      tempoMs: 175,
-      melody: [523.25, 523.25, 659.25, 783.99, 659.25, 783.99, 880.0, 0, 783.99, 698.46, 659.25, 587.33, 523.25, 659.25, 523.25, 0],
-      bass: [261.63, 261.63, 196.0, 196.0, 220.0, 220.0, 196.0, 0, 174.61, 174.61, 196.0, 196.0, 261.63, 196.0, 261.63, 0]
+    becak: {
+      tempoMs: 205,
+      melody: [
+        // "Saya mau tamasya, berkeliling-keliling kota"
+        E5, F5, G5, null, G5, G5, G5, null,
+        G5, G5, A5, G5, F5, null, null, 0,
+        // "Hendak melihat-lihat, keramaian yang ada"
+        E5, F5, G5, null, G5, G5, G5, null,
+        G5, A5, G5, F5, E5, null, null, 0,
+        // "Saya panggilkan becak, kereta tak berkuda"
+        C5, D5, E5, null, E5, E5, E5, null,
+        E5, E5, F5, E5, D5, null, null, 0,
+        // "Becak, becak, coba bawa saya"
+        C5, null, null, 0, D5, null, null, 0,
+        E5, F5, E5, D5, C5, null, null, 0
+      ],
+      bass: [
+        C4, 0, G3, 0, C4, 0, G3, 0,
+        G3, 0, F3, 0, G3, 0, F3, 0,
+        C4, 0, G3, 0, C4, 0, G3, 0,
+        G3, 0, F3, 0, C4, 0, G3, 0,
+        C4, 0, G3, 0, C4, 0, G3, 0,
+        G3, 0, F3, 0, D4, 0, G3, 0,
+        C4, 0, G3, 0, D4, 0, G3, 0,
+        G3, 0, F3, 0, C4, 0, C4, 0
+      ]
     }
   };
 
@@ -99,21 +113,28 @@ const SoundEngine = (() => {
       return;
     }
 
-    const activeTrack = TRACKS[musicTrack] || TRACKS.ceria;
+    const activeTrack = TRACKS[musicTrack] || TRACKS.becak;
     musicStep = 0;
 
     const stepLoop = () => {
       if (!musicPlaying || !soundEnabled) return;
-      const idx = musicStep % activeTrack.melody.length;
+      const len = activeTrack.melody.length;
+      const idx = musicStep % len;
       const duckFactor = isDucking ? 0.25 : 1;
       const melNote = activeTrack.melody[idx];
       const bassNote = activeTrack.bass[idx];
 
       if (melNote) {
-        playTone(melNote, activeTrack.tempoMs / 1000 * 0.85, 'triangle', 0.12 * musicVolume * duckFactor);
+        // Hitung berapa ketukan nada ini ditahan (null) agar terdengar halus
+        let holdSteps = 1;
+        while (idx + holdSteps < len && activeTrack.melody[idx + holdSteps] === null) {
+          holdSteps += 1;
+        }
+        const durSec = (activeTrack.tempoMs / 1000) * holdSteps * 0.92;
+        playTone(melNote, durSec, 'triangle', 0.14 * musicVolume * duckFactor);
       }
       if (bassNote) {
-        playTone(bassNote, activeTrack.tempoMs / 1000 * 0.9, 'sine', 0.1 * musicVolume * duckFactor);
+        playTone(bassNote, (activeTrack.tempoMs / 1000) * 1.4, 'sine', 0.1 * musicVolume * duckFactor);
       }
       if (idx % 2 === 0) {
         playDrumTick(idx % 4 === 0);
