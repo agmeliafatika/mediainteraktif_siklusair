@@ -72,6 +72,7 @@ const AppNav = (() => {
       soundBtn.innerHTML = enabled
         ? '🔊 <span class="btn-label">Suara On</span>'
         : '🔇 <span class="btn-label">Suara Off</span>';
+      if (enabled) SoundEngine.playEffect('click');
     });
 
     const modal = document.getElementById('teacherModal');
@@ -117,6 +118,16 @@ const AppNav = (() => {
     });
     document.getElementById('mascotCloseBtn').addEventListener('click', () => {
       bubble.classList.add('hidden');
+    });
+
+    // Suara klik untuk semua tombol di seluruh menu
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('button, .cycle-card, .trigger-card-btn, .quick-card, .chip, .mood-btn, .menu-tab, .subtab-btn, .chapter-btn, .t-tab-btn, a.btn-secondary');
+      if (!target) return;
+      if (target.id === 'soundToggleBtn' || target.id === 'mascotBtn' || target.id === 'runnerJumpBtn') return;
+      if (target.classList.contains('single-opt-btn')) return; // kuis sudah punya musik benar/salah
+      if (!SoundEngine.isEnabled()) return;
+      SoundEngine.playEffect('click');
     });
   }
 

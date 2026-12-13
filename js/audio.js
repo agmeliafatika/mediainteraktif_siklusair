@@ -205,6 +205,10 @@ const SoundEngine = (() => {
         playTone(330, 0.18, 'sine', 0.12, 0.14);
         playTone(392, 0.24, 'sine', 0.12, 0.28);
         break;
+      case 'click':
+        playTone(620, 0.045, 'sine', 0.09, 0);
+        playTone(880, 0.06, 'triangle', 0.07, 0.025);
+        break;
       case 'catch':
         playTone(587.33, 0.08, 'sine', 0.12, 0);
         playTone(880.0, 0.12, 'triangle', 0.12, 0.06);
