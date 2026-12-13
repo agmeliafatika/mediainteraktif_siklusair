@@ -58,6 +58,54 @@ const WaterSimulation = (() => {
 
     updateVisuals();
     startParticleLoop();
+    initLabMusic();
+  }
+
+  function initLabMusic() {
+    const toggleBtn = document.getElementById('labToggleMusicBtn');
+    const trackSelect = document.getElementById('labMusicTrackSelect');
+    const volSlider = document.getElementById('labMusicVolumeSlider');
+    const customInput = document.getElementById('labCustomMusicInput');
+    const iconEl = document.getElementById('labMusicNoteIcon');
+
+    const syncUi = () => {
+      const playing = SoundEngine.isMusicPlaying();
+      toggleBtn.textContent = playing ? '⏹ Matikan Musik' : '▶ Putar Musik Anak!';
+      iconEl.classList.toggle('playing', playing);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      if (SoundEngine.isMusicPlaying()) {
+        SoundEngine.stopMusic();
+      } else {
+        SoundEngine.startMusic(trackSelect.value);
+      }
+      syncUi();
+      if (window.syncGamesMusicUi) window.syncGamesMusicUi();
+    });
+
+    trackSelect.addEventListener('change', () => {
+      if (SoundEngine.isMusicPlaying()) {
+        SoundEngine.startMusic(trackSelect.value);
+        syncUi();
+      }
+    });
+
+    volSlider.addEventListener('input', (e) => {
+      SoundEngine.setMusicVolume(e.target.value);
+      const gamesVol = document.getElementById('musicVolumeSlider');
+      if (gamesVol) gamesVol.value = e.target.value;
+    });
+
+    customInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      SoundEngine.setCustomTrack(file);
+      syncUi();
+      if (window.syncGamesMusicUi) window.syncGamesMusicUi();
+    });
+
+    window.syncLabMusicUi = syncUi;
   }
 
   function showStageDetail(stageId) {

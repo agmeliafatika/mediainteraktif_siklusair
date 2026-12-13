@@ -7,9 +7,12 @@ const AppNav = (() => {
         CycleGame.stopLoop();
         CycleGame.stopRunnerGame();
       }
+    }
+    if (menuName !== 'games' && menuName !== 'materi') {
       if (window.SoundEngine) {
         SoundEngine.stopMusic();
         if (window.syncGamesMusicUi) window.syncGamesMusicUi();
+        if (window.syncLabMusicUi) window.syncLabMusicUi();
       }
     }
     if (menuName !== 'video' && window.VideoModule) {
@@ -42,6 +45,7 @@ const AppNav = (() => {
       bar.querySelectorAll('.subtab-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const target = btn.dataset.subtab;
+          if (!target) return;
           if (target !== 'game-kelas' && window.CycleGame) {
             CycleGame.stopLoop();
           }
@@ -61,7 +65,10 @@ const AppNav = (() => {
     const soundBtn = document.getElementById('soundToggleBtn');
     soundBtn.addEventListener('click', () => {
       const enabled = SoundEngine.toggle();
-      if (!enabled && window.syncGamesMusicUi) window.syncGamesMusicUi();
+      if (!enabled) {
+        if (window.syncGamesMusicUi) window.syncGamesMusicUi();
+        if (window.syncLabMusicUi) window.syncLabMusicUi();
+      }
       soundBtn.innerHTML = enabled
         ? '🔊 <span class="btn-label">Suara On</span>'
         : '🔇 <span class="btn-label">Suara Off</span>';

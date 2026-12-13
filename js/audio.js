@@ -15,6 +15,12 @@ const SoundEngine = (() => {
 
   // Melodi ceria pentatonik & mayor untuk anak SD (frekuensi Hz, 0 = istirahat)
   const TRACKS = {
+    anak: {
+      tempoMs: 240,
+      // Melodi riang ala lagu anak-anak hujan & bermain (G-E-G-E-D-E-F-G-A-G-E-C...)
+      melody: [783.99, 659.25, 783.99, 659.25, 587.33, 659.25, 698.46, 0, 880.0, 783.99, 659.25, 523.25, 587.33, 659.25, 523.25, 0],
+      bass: [261.63, 0, 196.0, 0, 174.61, 0, 196.0, 0, 220.0, 0, 261.63, 0, 196.0, 0, 261.63, 0]
+    },
     ceria: {
       tempoMs: 220,
       melody: [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 0, 587.33, 659.25, 698.46, 587.33, 523.25, 392.0, 523.25, 0],

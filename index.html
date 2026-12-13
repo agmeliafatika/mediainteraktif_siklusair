@@ -226,6 +226,32 @@
 
       <!-- SUBTAB 2B: LAB SIMULASI INTERAKTIF -->
       <div class="subtab-panel" id="subtab-materi-lab">
+        <!-- Bar Musik Anak-Anak untuk Lab Simulasi -->
+        <div class="music-bar card" id="labMusicBar">
+          <div class="music-info">
+            <span class="music-icon" id="labMusicNoteIcon">🎶</span>
+            <div>
+              <strong>Musik Anak-Anak Ceria</strong>
+              <small>Nyalakan musik anak-anak sambil bereksperimen agar belajar makin seru!</small>
+            </div>
+          </div>
+          <div class="music-controls">
+            <select id="labMusicTrackSelect" aria-label="Pilih Lagu Anak">
+              <option value="anak">☔ Lagu Anak Ceria (Hujan)</option>
+              <option value="ceria">🎶 Lagu Petualangan</option>
+              <option value="semangat">⚡ Musik Semangat</option>
+            </select>
+            <button class="btn-accent" id="labToggleMusicBtn">▶ Putar Musik Anak!</button>
+            <label class="vol-wrap" title="Atur Volume Musik">
+              🔊 <input type="range" id="labMusicVolumeSlider" min="0.05" max="0.9" step="0.05" value="0.35" />
+            </label>
+            <label class="btn-small file-upload-btn" title="Putar lagu MP3 anak dari laptop">
+              📂 Lagu MP3
+              <input type="file" id="labCustomMusicInput" accept="audio/*" hidden />
+            </label>
+          </div>
+        </div>
+
         <div class="sim-layout">
           <div class="sim-canvas-wrap card">
             <div class="sim-toolbar">
@@ -397,40 +423,79 @@
       </div>
     </section>
 
-    <!-- ==================== MENU 3: VIDEO PEMBELAJARAN (VIDEO PRIBADI) ==================== -->
+    <!-- ==================== MENU 3: VIDEO PEMBELAJARAN ==================== -->
     <section class="stage-panel" id="menu-video">
       <div class="section-header">
         <span class="pill-tag">Video Pembelajaran • Siklus Air</span>
         <h2>🎬 Video Pembelajaran Siklus Air</h2>
-        <p>Putar video pembelajaran Siklus Air dari laptop Anda langsung di layar ini (bisa berjalan lancar walaupun tanpa internet)!</p>
+        <p>Tonton video pembelajaran Siklus Air melalui pemutar YouTube, animasi interaktif, atau file video dari laptop Anda!</p>
       </div>
 
       <div class="card video-embed-card">
-        <div class="personal-video-frame" id="personalVideoDropzone">
-          <video id="personalVideoPlayer" controls playsinline class="hidden"></video>
+        <div class="subtab-bar" id="videoModeTabs" style="margin-bottom:14px;">
+          <button class="subtab-btn active" data-vmode="youtube">▶️ Video YouTube Siklus Air</button>
+          <button class="subtab-btn" data-vmode="animasi">🎞️ Video Animasi Siklus Air</button>
+          <label class="subtab-btn file-upload-btn" style="margin:0;">
+            📂 Pilih Video MP4 Sendiri
+            <input type="file" id="personalVideoInput" accept="video/*" hidden />
+          </label>
+        </div>
 
-          <div class="video-empty-state" id="videoEmptyState">
-            <div class="video-empty-icon">🎬📁</div>
-            <h3>Masukkan Video Pembelajaran Pribadi</h3>
-            <p>Pilih file video (<b>MP4, WebM, MOV, MKV</b>) dari laptop/komputer Anda, atau seret file video langsung ke kotak ini.</p>
-            <label class="btn-primary btn-lg file-upload-btn">
-              📂 Pilih Video dari Laptop
-              <input type="file" id="personalVideoInput" accept="video/*" hidden />
-            </label>
-            <p class="video-folder-tip">
-              💡 <strong>Cara otomatis:</strong> Jika Anda menyimpan file video bernama <code>siklus-air.mp4</code> ke dalam folder <code>c:\siklus air\video\</code>, video akan otomatis termuat setiap kali website dibuka!
-            </p>
+        <!-- Mode A: Video YouTube Langsung di Link -->
+        <div id="videoPanelYoutube">
+          <div class="video-folder-tip hidden" id="fileProtocolAlert" style="margin-top:0!important;margin-bottom:12px!important;">
+            ⚠️ File sedang dibuka lewat <code>file://</code> sehingga YouTube kadang memblokir embed (Error 153).
+            Gunakan tab <b>🎞️ Video Animasi Siklus Air</b>, buka lewat link GitHub Pages / <b>buka-website.bat</b>, atau klik tombol <b>Buka di YouTube</b> di bawah!
+          </div>
+          <div class="personal-video-frame" style="background:#0f172a;">
+            <iframe
+              id="mainYoutubePlayer"
+              src="https://www.youtube.com/embed/rUohhTzyATA?rel=0"
+              title="Video Pembelajaran Siklus Air"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+              style="width:100%;height:100%;border:0;display:block;"
+            ></iframe>
           </div>
         </div>
 
-        <div class="video-embed-footer">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-            <label class="btn-secondary file-upload-btn" id="changeVideoLabel">
-              🔄 Ganti / Pilih Video Lain
-              <input type="file" id="personalVideoChangeInput" accept="video/*" hidden />
-            </label>
-            <span class="small-note" id="personalVideoFileName" style="margin:0;">Belum ada video dipilih</span>
+        <!-- Mode B: Video Animasi Bawaan (6 Bab Bersuara) -->
+        <div id="videoPanelAnimasi" class="hidden">
+          <div class="video-screen-frame" id="videoScreenFrame">
+            <div class="video-scene-badge" id="videoSceneBadge">Bab 1 / 6 • Pembukaan</div>
+            <div class="video-canvas-area" id="videoAnimatedStage"></div>
+            <div class="video-subtitle-bar" id="videoSubtitleBar">
+              Tekan tombol <b>▶ Putar Video</b> di bawah untuk menonton video animasi Siklus Air!
+            </div>
           </div>
+
+          <div class="video-controls-bar">
+            <button class="btn-primary" id="videoPlayPauseBtn">▶ Putar Video</button>
+            <button class="btn-secondary" id="videoRestartBtn">⏮ Ulangi</button>
+            <div class="video-progress-wrap">
+              <div class="video-progress-track">
+                <div class="video-progress-fill" id="videoProgressFill"></div>
+              </div>
+              <span class="video-time-label" id="videoChapterStatus">Adegan 1 / 6</span>
+            </div>
+          </div>
+
+          <div class="video-chapters" id="videoChaptersBar"></div>
+        </div>
+
+        <!-- Mode C: Video MP4 Lokal dari Laptop -->
+        <div id="videoPanelLokal" class="hidden">
+          <div class="personal-video-frame">
+            <video id="personalVideoPlayer" controls playsinline></video>
+          </div>
+          <p class="small-note" id="personalVideoFileName" style="margin-top:8px;margin-bottom:0;"></p>
+        </div>
+
+        <div class="video-embed-footer">
+          <a class="btn-secondary" href="https://youtu.be/rUohhTzyATA?si=LIMu5zJw-178fiEi" target="_blank" rel="noopener noreferrer">
+            🔗 Buka di YouTube
+          </a>
           <button class="btn-primary" id="markVideoWatchedBtn">⭐ Tandai Selesai Menonton (+2 Bintang)</button>
         </div>
       </div>
@@ -460,6 +525,7 @@
         </div>
         <div class="music-controls">
           <select id="musicTrackSelect" aria-label="Pilih Irama Musik">
+            <option value="anak">☔ Lagu Anak Ceria (Hujan)</option>
             <option value="ceria">🎶 Lagu Ceria Petualangan</option>
             <option value="semangat">⚡ Musik Cepat Semangat</option>
           </select>

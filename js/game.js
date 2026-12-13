@@ -39,6 +39,7 @@ const CycleGame = (() => {
         SoundEngine.startMusic(trackSelect.value);
       }
       syncUi();
+      if (window.syncLabMusicUi) window.syncLabMusicUi();
     });
 
     trackSelect.addEventListener('change', () => {
