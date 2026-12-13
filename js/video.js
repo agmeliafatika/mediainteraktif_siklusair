@@ -138,7 +138,6 @@ const VideoModule = (() => {
   let isPlaying = false;
   let sceneTimer = null;
   let progressTimer = null;
-  let activeObjectUrl = null;
 
   function init() {
     renderChapterButtons();
@@ -165,19 +164,6 @@ const VideoModule = (() => {
       renderScene(0, true);
     });
 
-    // Pilihan file MP4 pribadi
-    document.getElementById('personalVideoInput').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
-      activeObjectUrl = URL.createObjectURL(file);
-      const localPlayer = document.getElementById('personalVideoPlayer');
-      localPlayer.src = activeObjectUrl;
-      document.getElementById('personalVideoFileName').textContent = `🎞️ Memutar file lokal: ${file.name}`;
-      switchVideoMode('lokal');
-      localPlayer.play().catch(() => {});
-    });
-
     const markBtn = document.getElementById('markVideoWatchedBtn');
     if (markBtn) {
       markBtn.addEventListener('click', () => {
@@ -191,8 +177,6 @@ const VideoModule = (() => {
 
   function switchVideoMode(mode) {
     stopAnimPlayback();
-    const localPlayer = document.getElementById('personalVideoPlayer');
-    if (mode !== 'lokal' && localPlayer && !localPlayer.paused) localPlayer.pause();
 
     document.querySelectorAll('#videoModeTabs [data-vmode]').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.vmode === mode);
@@ -200,7 +184,6 @@ const VideoModule = (() => {
 
     document.getElementById('videoPanelYoutube').classList.toggle('hidden', mode !== 'youtube');
     document.getElementById('videoPanelAnimasi').classList.toggle('hidden', mode !== 'animasi');
-    document.getElementById('videoPanelLokal').classList.toggle('hidden', mode !== 'lokal');
   }
 
   function renderChapterButtons() {
@@ -287,8 +270,6 @@ const VideoModule = (() => {
 
   function stopPlayback() {
     stopAnimPlayback();
-    const localPlayer = document.getElementById('personalVideoPlayer');
-    if (localPlayer && !localPlayer.paused) localPlayer.pause();
     const yt = document.getElementById('mainYoutubePlayer');
     if (yt && yt.src) yt.src = YOUTUBE_EMBED_SRC;
   }
