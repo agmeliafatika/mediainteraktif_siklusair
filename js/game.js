@@ -216,9 +216,6 @@ const CycleGame = (() => {
     document.getElementById('arenaMoveCommand').innerHTML = `👉 GERAKAN: <b>${stage.gameMove.toUpperCase()}</b><br/><small style="font-size:0.95rem;font-weight:700;">${stage.gameMoveFull}</small>`;
     document.getElementById('arenaScienceNote').textContent = stage.scienceDetail;
     document.getElementById('characterAnimationStage').innerHTML = getCharacterSvg(stage.id);
-
-    SoundEngine.playEffect(stage.id);
-    SoundEngine.speak(stage.voiceCall);
   }
 
   function startLoop(mode) {
@@ -229,6 +226,13 @@ const CycleGame = (() => {
     const speedMs = Number(document.getElementById('gameSpeedSelect').value);
 
     document.getElementById('stopGameBtn').classList.remove('hidden');
+
+    if (SoundEngine.isEnabled() && !SoundEngine.isMusicPlaying()) {
+      const trackVal = document.getElementById('musicTrackSelect').value || 'becak';
+      SoundEngine.startMusic(trackVal);
+      if (window.syncGamesMusicUi) window.syncGamesMusicUi();
+      if (window.syncLabMusicUi) window.syncLabMusicUi();
+    }
 
     const runStep = () => {
       currentRound += 1;
